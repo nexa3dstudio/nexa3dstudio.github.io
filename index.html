@@ -242,6 +242,42 @@
   .pareja-aviso { margin: 12px 0 0; font-weight: 600; }
   @media (hover: hover) and (pointer: fine) { .cancion:hover { background: var(--soft); } .btn.etiqueta:hover:not([disabled]) { filter: brightness(.9); } }
 
+  /* ——— Chapa del collar y llavero Encuéntrame ——— */
+  .chapa-foto {
+    width: min(50vw, 200px); aspect-ratio: 1; margin: 14px auto 0; border-radius: 50%;
+    border: var(--borde); box-shadow: var(--sombra); background: var(--surface); overflow: hidden;
+    display: grid; place-items: center;
+  }
+  .chapa-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .chapa-foto svg { width: 48%; height: 48%; }
+  .chapa-hola { text-align: center; font-weight: 700; font-size: 18px; margin: 16px 0 0; }
+  .chapa .pet-name { margin-top: 0; }
+  .perdido { background: var(--rojo); color: #FFFFFF; text-align: center; margin-top: 10px; }
+  .perdido .pegatina { font-size: 42px; }
+  .perdido p { margin: 6px 0 0; font-weight: 700; }
+  .perdido .recompensa {
+    display: inline-block; background: var(--amarillo); color: var(--ink); border: var(--borde);
+    border-radius: 999px; padding: 6px 16px; margin-top: 12px; font-weight: 800;
+  }
+  .chapa h2.tit { font-family: var(--display); font-weight: 800; font-stretch: 75%; font-size: 27px; line-height: 1.05; margin: 0 0 12px; }
+  .contactos { margin-top: 20px; }
+  .contacto + .contacto { margin-top: 14px; padding-top: 14px; border-top: 1.5px solid #DDD6E8; }
+  .contacto-nombre { margin: 0 0 8px; font-weight: 800; font-size: 18px; }
+  .contacto-nombre small { font-weight: 600; font-size: 15px; color: var(--muted-on-white); margin-left: 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .contacto .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btn.wa { background: #9CCB8B; color: var(--ink); }
+  .ubic { margin-top: 18px; }
+  .ubic p { margin: 8px 4px 0; font-size: 14px; font-weight: 600; text-align: center; }
+  .notas, .vet { margin-top: 18px; }
+  .notas p { margin: 0; white-space: pre-line; font-size: 18px; font-weight: 600; }
+  .vet p { margin: 0 0 12px; font-weight: 700; font-size: 18px; }
+  .gracias { text-align: center; font-weight: 700; margin: 22px 0 0; }
+  .perdido-ajuste h2 { font-family: var(--display); font-weight: 800; font-stretch: 75%; font-size: 26px; margin: 0 0 6px; }
+  .perdido-ajuste p { margin: 0 0 14px; }
+  .perdido-ajuste.on { background: #F7CFCB; }
+  .contacto-f { display: grid; grid-template-columns: 1fr 1.25fr; gap: 8px; }
+  @media (hover: hover) and (pointer: fine) { .btn.wa:hover:not([disabled]) { background: #86BB74; } }
+
   /* ——— Formularios ——— */
   .setup-kicker { font-weight: 700; margin: 14px 0 2px; }
   .setup-title { font-size: 40px; line-height: 1.02; margin: 0; }
@@ -482,7 +518,73 @@ const TXT = {
     yourTurnTitle: 'Te toca a ti',
     yourTurnBody: 'Elige tú también una canción para la otra persona. La verá en su vinilo.',
     yourTurnBtn: 'Configurar mi vinilo',
-    mine: 'Así lo ve la otra persona'
+    mine: 'Así lo ve la otra persona',
+    // Chapa del collar (C) y llavero Encuéntrame (E)
+    cLabel: 'Si me encuentras',
+    eLabel: 'Si lo encuentras',
+    cKicker: 'Chapa del collar',
+    eKicker: 'Llavero Encuéntrame',
+    cHello: '¡Hola! Me llamo',
+    eHello: 'Esto es de',
+    cHelp: 'Si me has encontrado, avisa a mi familia',
+    cHelpLost: 'Ayúdame a volver a casa: avisa a mi familia',
+    eHelp: 'Si lo has encontrado, avisa a su dueño',
+    eHelpLost: 'Ayúdame a devolverlo: avisa a su dueño',
+    cLost: '¡Me he perdido!',
+    eLost: '¡Se ha perdido!',
+    lostSince: 'Desde el {d} a las {t}',
+    reward: 'Recompensa: {r}',
+    owner: 'Mi familia',
+    ownerE: 'Su dueño',
+    call: 'Llamar',
+    sendLoc: 'Enviar dónde estoy',
+    sendLocHint: 'Se abre WhatsApp con un mapa del sitio donde estás. Solo se envía si tú le das a enviar.',
+    locating: 'Buscando dónde estás…',
+    noLoc: 'No se ha podido saber dónde estás. Puedes escribir la dirección en el mensaje.',
+    hereIam: 'Estoy aquí:',
+    waPet: 'Hola, he encontrado a {name} gracias a su chapa.',
+    waObj: 'Hola, he encontrado «{name}» gracias a su llavero.',
+    notesTitle: 'Importante',
+    vetTitle: 'Mi veterinario',
+    callVet: 'Llamar al veterinario',
+    cThanks: '¡Gracias por ayudarme!',
+    eThanks: '¡Gracias por ayudar!',
+    cSetupTitle: 'Configura tu chapa',
+    cSetupIntro: 'Si tu mascota se pierde, quien la encuentre acercará el móvil a la chapa y verá cómo avisarte. Puedes cambiarlo cuando quieras.',
+    eSetupTitle: 'Configura tu llavero',
+    eSetupIntro: 'Si lo pierdes, quien lo encuentre acercará el móvil al llavero y verá cómo avisarte. Puedes cambiarlo cuando quieras.',
+    cName: 'Nombre de tu mascota',
+    eName: '¿Qué es?',
+    eNamePh: 'Por ejemplo, Llaves de Nacho',
+    cPhotoHint: 'Ayuda a reconocerla.',
+    ePhotoHint: 'Por ejemplo, una foto tuya o del objeto.',
+    contacts: 'Teléfonos para avisarte',
+    contactsHint: 'El primero es obligatorio. Pon el prefijo si no es de España, por ejemplo +33 6 12 34 56 78. Se verán al acercar el móvil, con botones para llamar y escribir por WhatsApp.',
+    contactName: 'Nombre',
+    contactName1Ph: 'Por ejemplo, Nacho',
+    contactName2Ph: 'Opcional',
+    contactTelPh: '600 000 000',
+    notes: 'Notas importantes',
+    cNotesPh: 'Alergias, medicación, si es miedoso…',
+    eNotesPh: 'Lo que quieras que sepa quien lo encuentre',
+    vet: 'Veterinario',
+    vetPh: 'Nombre de la clínica',
+    reward2: 'Recompensa',
+    rewardPh: 'Por ejemplo, 50 €',
+    rewardHint: 'Solo se ve cuando activas el aviso de perdido. Opcional.',
+    cDataErr: 'Escribe el nombre y al menos un teléfono.',
+    cColorHint: 'Elige el que más se parezca a tu chapa.',
+    eColorHint: 'Elige el que más se parezca a tu llavero.',
+    lostOffTitle: '¿Se ha perdido?',
+    cLostOffBody: 'Activa el aviso y, al acercar el móvil a la chapa, saldrá «¡Me he perdido!» en grande, con la recompensa si la has puesto.',
+    eLostOffBody: 'Activa el aviso y, al acercar el móvil al llavero, saldrá «¡Se ha perdido!» en grande, con la recompensa si la has puesto.',
+    lostOn: 'Activar aviso de perdido',
+    lostOnTitle: 'El aviso de perdido está activado',
+    lostOnBody: 'Quítalo cuando ya esté en casa.',
+    lostOff: 'Ya está en casa: quitar aviso',
+    lostOnToast: 'Aviso activado',
+    lostOffToast: 'Aviso quitado',
+    privacyC: 'Guardamos el nombre, la foto, los teléfonos y las notas que pongas aquí, solo para que funcione esta pieza. Cualquiera que acerque el móvil podrá verlos: es lo que permite que quien la encuentre te avise. No usamos estos datos para nada más. Si quieres borrarlo todo, escríbenos por Etsy.'
   },
   en: {
     loading: 'Loading…',
@@ -636,7 +738,72 @@ const TXT = {
     yourTurnTitle: 'Your turn',
     yourTurnBody: 'Choose a song for the other person too. They’ll see it on their record.',
     yourTurnBtn: 'Set up my record',
-    mine: 'This is what the other person sees'
+    mine: 'This is what the other person sees',
+    cLabel: 'If you find me',
+    eLabel: 'If you find this',
+    cKicker: 'Collar tag',
+    eKicker: 'Find-me keyring',
+    cHello: 'Hi! My name is',
+    eHello: 'This belongs to',
+    cHelp: 'If you found me, please tell my family',
+    cHelpLost: 'Help me get home: please tell my family',
+    eHelp: 'If you found this, please tell the owner',
+    eHelpLost: 'Help return it: please tell the owner',
+    cLost: 'I’m lost!',
+    eLost: 'Lost!',
+    lostSince: 'Since {d} at {t}',
+    reward: 'Reward: {r}',
+    owner: 'My family',
+    ownerE: 'Owner',
+    call: 'Call',
+    sendLoc: 'Send my location',
+    sendLocHint: 'WhatsApp opens with a map of where you are. It’s only sent if you tap send.',
+    locating: 'Finding your location…',
+    noLoc: 'Couldn’t get your location. You can type the address in the message.',
+    hereIam: 'I’m here:',
+    waPet: 'Hi, I found {name} thanks to their tag.',
+    waObj: 'Hi, I found “{name}” thanks to the keyring.',
+    notesTitle: 'Important',
+    vetTitle: 'My vet',
+    callVet: 'Call the vet',
+    cThanks: 'Thank you for helping me!',
+    eThanks: 'Thank you for helping!',
+    cSetupTitle: 'Set up your tag',
+    cSetupIntro: 'If your pet gets lost, whoever finds it taps their phone on the tag and sees how to reach you. You can change this anytime.',
+    eSetupTitle: 'Set up your keyring',
+    eSetupIntro: 'If you lose it, whoever finds it taps their phone on the keyring and sees how to reach you. You can change this anytime.',
+    cName: 'Your pet’s name',
+    eName: 'What is it?',
+    eNamePh: 'For example, Nacho’s keys',
+    cPhotoHint: 'Helps people recognise them.',
+    ePhotoHint: 'For example, a photo of you or the item.',
+    contacts: 'Phones to reach you',
+    contactsHint: 'The first one is required. Add the country code, e.g. +44 7700 900000. They’re shown when someone taps, with buttons to call and message on WhatsApp.',
+    contactName: 'Name',
+    contactName1Ph: 'For example, Nacho',
+    contactName2Ph: 'Optional',
+    contactTelPh: '+44 7700 900000',
+    notes: 'Important notes',
+    cNotesPh: 'Allergies, medication, shy with strangers…',
+    eNotesPh: 'Anything the finder should know',
+    vet: 'Vet',
+    vetPh: 'Clinic name',
+    reward2: 'Reward',
+    rewardPh: 'For example, €50',
+    rewardHint: 'Only shown when the lost alert is on. Optional.',
+    cDataErr: 'Add the name and at least one phone.',
+    cColorHint: 'Pick the one closest to your tag.',
+    eColorHint: 'Pick the one closest to your keyring.',
+    lostOffTitle: 'Lost?',
+    cLostOffBody: 'Turn on the alert and the tag will show “I’m lost!” in big letters, with the reward if you added one.',
+    eLostOffBody: 'Turn on the alert and the keyring will show “Lost!” in big letters, with the reward if you added one.',
+    lostOn: 'Turn on lost alert',
+    lostOnTitle: 'The lost alert is on',
+    lostOnBody: 'Turn it off once it’s back home.',
+    lostOff: 'It’s back home: turn off alert',
+    lostOnToast: 'Alert on',
+    lostOffToast: 'Alert off',
+    privacyC: 'We store the name, photo, phones and notes you add here only so this piece works. Anyone who taps their phone can see them: that’s how a finder can reach you. We don’t use them for anything else. To delete everything, message us on Etsy.'
   }
 };
 const LANG = (navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en';
@@ -678,7 +845,12 @@ const ICON = {
   undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
   play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>',
   chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
-  wifi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.8 12.6a9.2 9.2 0 0 1 12.4 0"/><path d="M9.1 16.1a4.6 4.6 0 0 1 5.8 0"/><circle cx="12" cy="19.4" r="1.3" fill="currentColor" stroke="none"/></svg>'
+  wifi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.8 12.6a9.2 9.2 0 0 1 12.4 0"/><path d="M9.1 16.1a4.6 4.6 0 0 1 5.8 0"/><circle cx="12" cy="19.4" r="1.3" fill="currentColor" stroke="none"/></svg>',
+  tel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11 11 0 0 0 5.2 5.2l1.4-2.1 4.2 1.6V17a3 3 0 0 1-3 3A15.5 15.5 0 0 1 2 6.5a3 3 0 0 1 3-3z"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5 5.3 15A8 8 0 1 1 9 18.6z"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>',
+  huella: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><ellipse cx="5.6" cy="10.4" rx="1.9" ry="2.4"/><ellipse cx="9.4" cy="6.6" rx="1.9" ry="2.5"/><ellipse cx="14.6" cy="6.6" rx="1.9" ry="2.5"/><ellipse cx="18.4" cy="10.4" rx="1.9" ry="2.4"/></svg>',
+  llave: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="4.5"/><path d="M12.5 12H21M18 12v3M21 12v2.5"/></svg>'
 };
 function gearBtn() { return h('button', { class: 'icon-btn', 'aria-label': t('settings'), title: t('settings'), onclick: openSettings, html: ICON.gear }); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
@@ -749,6 +921,13 @@ function render() {
     ponerSuelo(temaM(pareja || S.config).suelo);
     if (!S.configurado) return pareja ? renderVinyl('pareja') : renderSetup(false);
     return renderVinyl(S.pareja ? (pareja ? 'pareja' : 'espera') : 'propio');
+  }
+  if (S.tipo === 'C' || S.tipo === 'E') {   // Chapa del collar y llavero Encuéntrame
+    document.body.className = 'chapa';
+    document.title = t(S.tipo === 'E' ? 'eLabel' : 'cLabel') + ' · Nexa3D';
+    ponerSuelo(temaDe(S.config).suelo);
+    if (!S.configurado) return renderSetup(false);
+    return renderChapa();
   }
   if (S.tipo !== 'P') return renderNotFound();   // la Wi-Fi todavía no
   document.body.className = 'pet';
@@ -1164,6 +1343,85 @@ async function prepararFoto(file) {
   return data;
 }
 
+/* ══════════ Chapa del collar (C) y llavero Encuéntrame (E) ══════════ */
+/* Lo ve quien la encuentra: foto, nombre, botones para llamar o escribir al dueño, enviar dónde está y notas.
+   Con el aviso de perdido activado, arriba sale «¡Me he perdido!» en grande y la recompensa. */
+const esObjeto = () => S.tipo === 'E';
+const telBonito = x => String(x || '').replace(/^\+34(?=\d{9}$)/, '').replace(/(\d{3})(?=\d)/g, '$1 ').trim();
+const waUrl = (tel, txt) => 'https://wa.me/' + String(tel).replace(/\D/g, '') + '?text=' + encodeURIComponent(txt);
+const mensajeWa = c => t(esObjeto() ? 'waObj' : 'waPet', { name: c.nombre });
+function enviarUbicacion(btn) {
+  const c = S.config, tel = c.contactos[0].tel;
+  const abrir = extra => { location.href = waUrl(tel, mensajeWa(c) + (extra ? '\n' + t('hereIam') + ' ' + extra : '')); };
+  if (!navigator.geolocation) return abrir('');
+  const span = btn.querySelector('span'), antes = span.textContent;
+  btn.disabled = true; span.textContent = t('locating');
+  const fin = () => { btn.disabled = false; span.textContent = antes; };
+  navigator.geolocation.getCurrentPosition(
+    p => { fin(); abrir('https://maps.google.com/?q=' + p.coords.latitude.toFixed(5) + ',' + p.coords.longitude.toFixed(5)); },
+    () => { fin(); toast(t('noLoc')); setTimeout(() => abrir(''), 1600); },
+    { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+}
+function renderChapa() {
+  const c = S.config, obj = esObjeto();
+  ponerSuelo(temaDe(c).suelo);
+  const partes = [h('div', { class: 'top' }, h('span', { class: 'top-label' }, t(obj ? 'eLabel' : 'cLabel')), gearBtn())];
+  if (c.perdido) {
+    const d = c.perdidoDesde ? new Date(c.perdidoDesde) : null;
+    partes.push(h('section', { class: 'card perdido', role: 'status' },
+      h('h2', { class: 'pegatina' }, t(obj ? 'eLost' : 'cLost')),
+      d && !isNaN(d) ? h('p', null, t('lostSince', { d: d.toLocaleDateString(LANG, { day: 'numeric', month: 'long' }), t: hm(d) })) : null,
+      c.recompensa ? h('span', { class: 'recompensa' }, t('reward', { r: c.recompensa })) : null));
+  }
+  const icono = obj ? ICON.llave : ICON.huella;
+  const foto = h('div', { class: 'chapa-foto', html: icono });
+  if (c.foto) api('foto').then(r => { if (r && r.ok && r.data) foto.replaceChildren(h('img', { src: r.data, alt: c.nombre })); }).catch(() => {});
+  partes.push(foto,
+    h('p', { class: 'chapa-hola' }, t(obj ? 'eHello' : 'cHello')),
+    h('h1', { class: 'pegatina pet-name', style: 'font-size:' + tamNombre(c.nombre) + 'px' }, c.nombre));
+
+  const cont = h('section', { class: 'card contactos' }, h('h2', { class: 'tit' }, t(obj ? (c.perdido ? 'eHelpLost' : 'eHelp') : (c.perdido ? 'cHelpLost' : 'cHelp'))));
+  (c.contactos || []).forEach(x => cont.append(h('div', { class: 'contacto' },
+    h('p', { class: 'contacto-nombre' }, x.nombre || t(obj ? 'ownerE' : 'owner'), h('small', null, telBonito(x.tel))),
+    h('div', { class: 'row' },
+      h('a', { class: 'btn small', href: 'tel:' + x.tel, html: ICON.tel + '<span>' + esc(t('call')) + '</span>' }),
+      h('a', { class: 'btn small wa', href: waUrl(x.tel, mensajeWa(c)), target: '_blank', rel: 'noopener', html: ICON.chat + '<span>WhatsApp</span>' })))));
+  partes.push(cont);
+  if (c.contactos && c.contactos.length) partes.push(h('div', { class: 'ubic' },
+    h('button', { class: 'btn azul', onclick: e => enviarUbicacion(e.currentTarget), html: ICON.pin + '<span>' + esc(t('sendLoc')) + '</span>' }),
+    h('p', null, t('sendLocHint'))));
+  if (c.notas) partes.push(h('section', { class: 'card notas' }, h('h2', { class: 'tit' }, t('notesTitle')), h('p', null, c.notas)));
+  if (!obj && (c.vet || c.vetTel)) partes.push(h('section', { class: 'card vet' }, h('h2', { class: 'tit' }, t('vetTitle')),
+    c.vet ? h('p', null, c.vet) : null,
+    c.vetTel ? h('a', { class: 'btn sec small', href: 'tel:' + c.vetTel, html: ICON.tel + '<span>' + esc(t('callVet')) + '</span>' }) : null));
+  partes.push(h('p', { class: 'gracias' }, t(obj ? 'eThanks' : 'cThanks')));
+  const screen = h('div', { class: 'screen chapa' }, ...partes);
+  mount(screen, brand());
+  ajustarNombre(screen.querySelector('.pet-name'));
+}
+
+/* Campo de foto (chapa y llavero): se mantiene, se quita o se cambia por una nueva */
+function campoFoto(c, isEdit, err) {
+  let estado = 'mantener', data = '';
+  const fileInp = h('input', { type: 'file', accept: 'image/*' });
+  const btnElegir = h('button', { type: 'button', class: 'btn sec small', onclick: () => fileInp.click() }, t('photoAdd'));
+  const btnQuitar = h('button', { type: 'button', class: 'link', hidden: true, onclick: () => { estado = 'quitar'; data = ''; pintar(null); } }, t('photoRemove'));
+  const caja = h('div', { class: 'foto-campo' }, h('div', { class: 'mini', 'aria-hidden': 'true' }, '＋'), h('div', { class: 'botones' }, btnElegir, btnQuitar, fileInp));
+  const pintar = src => {
+    caja.firstChild.replaceWith(src ? h('img', { class: 'mini', src, alt: '' }) : h('div', { class: 'mini', 'aria-hidden': 'true' }, '＋'));
+    btnElegir.textContent = src ? t('photoChange') : t('photoAdd');
+    btnQuitar.hidden = !src;
+  };
+  fileInp.addEventListener('change', async () => {
+    const f = fileInp.files && fileInp.files[0]; if (!f) return;
+    try { data = await prepararFoto(f); estado = 'nueva'; pintar(data); err.textContent = ''; }
+    catch (_) { err.textContent = t('photoErr'); }
+    fileInp.value = '';
+  });
+  if (isEdit && c.foto) api('foto').then(r => { if (r && r.ok && estado === 'mantener') pintar(r.data); }).catch(() => {});
+  return { el: caja, extra: () => estado === 'nueva' ? { fotoData: data } : estado === 'quitar' ? { foto: 'quitar' } : {} };
+}
+
 /* ══════════ Configuración (primera vez y ajustes) ══════════ */
 let PIN_OK = null;
 function openSettings() {
@@ -1303,17 +1561,71 @@ function renderSetup(isEdit) {
     fotoExtra = () => fotoEstado === 'nueva' ? { fotoData } : fotoEstado === 'quitar' ? { foto: 'quitar' } : {};
   }
 
+  if (S.tipo === 'C' || S.tipo === 'E') {
+    const obj = S.tipo === 'E';
+    if (isEdit) {   // aviso de perdido: arriba del todo y se guarda al momento
+      const on = !!c.perdido;
+      const btnP = h('button', { type: 'button', class: on ? 'btn sec' : 'btn rojo', onclick: async () => {
+        btnP.disabled = true;
+        try {
+          const r = await api('perdido', { pinActual: PIN_OK, perdido: !on });
+          if (!r.ok) throw 0;
+          S = r; PIN_OK = null; render(); toast(t(on ? 'lostOffToast' : 'lostOnToast'));
+        } catch (_) { btnP.disabled = false; toast(t('errNet')); }
+      } }, t(on ? 'lostOff' : 'lostOn'));
+      form.append(h('section', { class: 'card perdido-ajuste' + (on ? ' on' : '') },
+        h('h2', null, t(on ? 'lostOnTitle' : 'lostOffTitle')),
+        h('p', null, on ? t('lostOnBody') : t(obj ? 'eLostOffBody' : 'cLostOffBody')), btnP));
+    }
+    const nombre = h('input', { type: 'text', maxlength: 30, required: true, autocomplete: 'off', placeholder: obj ? t('eNamePh') : '', value: c.nombre || '' });
+    const foto = campoFoto(c, isEdit, err);
+    const previos = Array.isArray(c.contactos) ? c.contactos : [];
+    const filas = [0, 1].map(i => {
+      const p = previos[i] || {};
+      const n = h('input', { type: 'text', maxlength: 20, autocomplete: 'off', 'aria-label': t('contactName') + ' ' + (i + 1), placeholder: t(i ? 'contactName2Ph' : 'contactName1Ph'), value: p.nombre || '' });
+      const tl = h('input', { type: 'tel', maxlength: 20, autocomplete: 'off', inputmode: 'tel', 'aria-label': 'Teléfono ' + (i + 1), placeholder: t('contactTelPh'), value: p.tel ? telBonito(p.tel) : '' });
+      return { n, tl, el: h('div', { class: 'contacto-f' }, n, tl) };
+    });
+    const notas = h('textarea', { maxlength: 280, placeholder: t(obj ? 'eNotesPh' : 'cNotesPh') }); notas.value = c.notas || '';
+    const vet = h('input', { type: 'text', maxlength: 40, autocomplete: 'off', placeholder: t('vetPh'), value: c.vet || '' });
+    const vetTel = h('input', { type: 'tel', maxlength: 20, autocomplete: 'off', inputmode: 'tel', 'aria-label': t('vet') + ' · tel', placeholder: t('contactTelPh'), value: c.vetTel ? telBonito(c.vetTel) : '' });
+    const premio = h('input', { type: 'text', maxlength: 40, autocomplete: 'off', placeholder: t('rewardPh'), value: c.recompensa || '' });
+    let tema = TEMAS[c.tema] ? c.tema : 'lila';
+    const temas = h('div', { class: 'temas', role: 'group', 'aria-label': t('colorLabel') });
+    const pintarTemas = () => { temas.querySelectorAll('.tema').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === tema))); ponerSuelo(TEMAS[tema].suelo); };
+    Object.entries(TEMAS).forEach(([k, v]) => temas.append(h('button', { type: 'button', class: 'tema', 'data-t': k, 'aria-label': t('tema_' + k), title: t('tema_' + k), style: 'background:' + v.suelo, onclick: () => { tema = k; pintarTemas(); } },
+      h('span', { style: 'background:' + v.bol }))));
+    pintarTemas();
+    form.append(
+      field(t(obj ? 'eName' : 'cName'), nombre),
+      h('div', { class: 'f' }, h('span', null, t('photo')), foto.el, h('span', { class: 'hint' }, t(obj ? 'ePhotoHint' : 'cPhotoHint') + ' ' + t('optional'))),
+      h('div', { class: 'f' }, h('span', null, t('contacts')), filas[0].el, filas[1].el, h('span', { class: 'hint' }, t('contactsHint'))),
+      field(t('notes'), notas, t('optional')),
+      obj ? null : h('div', { class: 'f' }, h('span', null, t('vet')), h('div', { class: 'contacto-f' }, vet, vetTel), h('span', { class: 'hint' }, t('optional'))),
+      field(t('reward2'), premio, t('rewardHint')),
+      h('div', { class: 'f' }, h('span', null, t('colorLabel')), temas, h('span', { class: 'hint' }, t(obj ? 'eColorHint' : 'cColorHint')))
+    );
+    form.addEventListener('input', () => { err.textContent = ''; });
+    collect = () => ({
+      nombre: nombre.value.trim(),
+      contactos: filas.map(f => ({ nombre: f.n.value.trim(), tel: f.tl.value.trim() })).filter(x => x.tel),
+      notas: notas.value.trim(), vet: obj ? '' : vet.value.trim(), vetTel: obj ? '' : vetTel.value.trim(), recompensa: premio.value.trim(), tema
+    });
+    fotoExtra = foto.extra;
+  }
+
   const pin = h('input', { class: 'pin-input', type: 'password', inputmode: 'numeric', maxlength: 4, autocomplete: 'off' });
   form.append(isEdit ? field(t('pinChange'), pin, t('pinChangeHint')) : field(t('pinNew'), pin, t('pinNewHint')));
   const submit = h('button', { class: 'btn', type: 'submit' }, isEdit ? t('save') : t('saveStart'));
   form.append(err, h('div', { class: 'form-actions' }, submit, isEdit ? h('button', { type: 'button', class: 'btn sec', onclick: render }, t('cancel')) : null),
-    h('p', { class: 'privacidad' }, t(S.tipo === 'M' ? 'privacyM' : 'privacy')));
+    h('p', { class: 'privacidad' }, t(S.tipo === 'M' ? 'privacyM' : (S.tipo === 'C' || S.tipo === 'E') ? 'privacyC' : 'privacy')));
 
   form.addEventListener('submit', async e => {
     e.preventDefault(); err.textContent = '';
     const cfg = collect();
     if (S.tipo === 'P' && (!cfg.mascota || !cfg.personas.length)) { err.textContent = t('dataErr'); return; }
     if (S.tipo === 'P' && !cfg.horas.length) { err.textContent = t('mealsErr'); return; }
+    if ((S.tipo === 'C' || S.tipo === 'E') && (!cfg.nombre || !cfg.contactos.some(x => x.tel.replace(/\D/g, '').length >= 6))) { err.textContent = t('cDataErr'); return; }
     if (S.tipo === 'M' && (!cfg.canciones.length || cfg.canciones.some(s => !/^https:\/\/\S+$/i.test(s.url)))) { err.textContent = t('linkErr'); return; }
     if (pin.value && !/^\d{4}$/.test(pin.value)) { err.textContent = t('pinFormat'); return; }
     if (!isEdit && !pin.value) { err.textContent = t('pinFormat'); return; }
@@ -1324,14 +1636,14 @@ function renderSetup(isEdit) {
       S = r; PIN_OK = null; render(); toast(t('saved'));
     } catch (code) {
       submit.disabled = false; submit.textContent = isEdit ? t('save') : t('saveStart');
-      err.textContent = code === 'pin_formato' ? t('pinFormat') : code === 'datos' ? (S.tipo === 'M' ? t('linkErr') : t('dataErr')) : code === 'pin' ? t('pinWrong') : code === 'foto' ? t('photoErr') : t('errNet');
+      err.textContent = code === 'pin_formato' ? t('pinFormat') : code === 'datos' ? (S.tipo === 'M' ? t('linkErr') : (S.tipo === 'C' || S.tipo === 'E') ? t('cDataErr') : t('dataErr')) : code === 'pin' ? t('pinWrong') : code === 'foto' ? t('photoErr') : t('errNet');
     }
   });
 
-  const esM = S.tipo === 'M';
-  const titleKey = esM ? 'mSetupTitle' : 'pSetupTitle';
-  const introKey = esM ? (S.pareja ? 'mSetupIntroPareja' : 'mSetupIntro') : 'pSetupIntro';
-  const kicker = esM ? t('mLabel') : t('petLabel');
+  const esM = S.tipo === 'M', esC = S.tipo === 'C' || S.tipo === 'E', px = S.tipo === 'E' ? 'e' : 'c';
+  const titleKey = esC ? px + 'SetupTitle' : esM ? 'mSetupTitle' : 'pSetupTitle';
+  const introKey = esC ? px + 'SetupIntro' : esM ? (S.pareja ? 'mSetupIntroPareja' : 'mSetupIntro') : 'pSetupIntro';
+  const kicker = esC ? t(px + 'Kicker') : esM ? t('mLabel') : t('petLabel');
   mount(h('div', { class: 'screen' },
     h('p', { class: 'setup-kicker' }, kicker),
     h('h1', { class: 'pegatina setup-title' }, isEdit ? t('settings') : t(titleKey)),
